@@ -1,0 +1,35 @@
+# Before/after: the same three city spots, built by vanilla (compare_before.txt) or by the mod (compare_after.txt).
+# Run before in a fresh world, delete that world's DIM1 folder (the End), then run after in the same world:
+# the same seed gives the same spots and the same structure random.
+
+fail-fast off
+hud off
+cmd gamemode spectator @a
+[>=1.21.11] cmd gamerule advance_time false
+[<1.21.11] cmd gamerule doDaylightCycle false
+java render_distance 16
+cmd effect give @a minecraft:night_vision 99999 0 true
+java vanilla_cities true
+
+java city_spot 0
+wait 200
+java place_city
+wait 200
+java city_top
+shot vanilla_1
+
+java city_spot 1
+wait 200
+java place_city
+wait 200
+java city_top
+shot vanilla_2
+
+java city_spot 2
+wait 200
+java place_city
+wait 200
+java city_top
+shot vanilla_3
+
+logged director_ran /\[playtest\] finished/

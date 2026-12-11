@@ -38,6 +38,11 @@ public final class Checks implements CheckSet {
         ol1v3.comparator.api.Checks.registerWithArgument("city_spot", arg -> onServer(server -> citySpot(server, Integer.parseInt(arg.trim()))));
         ol1v3.comparator.api.Checks.register("place_city", () -> onServer(Checks::placeCity));
         ol1v3.comparator.api.Checks.register("city_top", () -> onServer(Checks::cityTop));
+        // java vanilla_cities true: later cities are vanilla's (before/after screenshots)
+        ol1v3.comparator.api.Checks.registerWithArgument("vanilla_cities", arg -> {
+            System.setProperty("biggerendcities.vanilla", arg.trim());
+            return ol1v3.comparator.api.Checks.pass("vanilla cities " + Boolean.getBoolean("biggerendcities.vanilla"));
+        });
         // Screenshots of whole cities need a far view: java render_distance 16
         ol1v3.comparator.api.Checks.registerWithArgument("render_distance", arg -> {
             int chunks = Integer.parseInt(arg.trim());
