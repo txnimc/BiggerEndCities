@@ -1,0 +1,37 @@
+# End Cities: layouts stay under the build limit, and real cities built in the End (through /place structure, the
+# same path world generation takes) are whole. Screenshots of two cities.
+
+fail-fast off
+hud off
+cmd gamemode spectator @a
+[>=1.21.11] cmd gamerule advance_time false
+[<1.21.11] cmd gamerule doDaylightCycle false
+java mod_loaded
+java render_distance 16
+cmd effect give @a minecraft:night_vision 99999 0 true
+
+# 1500 layouts on the real templates, start heights 60 to 140
+java city_heights
+
+java city_spot 0
+wait 200
+java place_city
+wait 200
+java city_top
+shot city_1
+
+java city_spot 1
+wait 200
+java place_city
+wait 200
+java city_top
+shot city_2
+
+java city_spot 2
+wait 200
+java place_city
+wait 200
+java city_top
+shot city_3
+
+logged director_ran /\[playtest\] finished/
