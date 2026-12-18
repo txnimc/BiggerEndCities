@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1
+
+- Updated to 26.4.1
+
 ## 2.0.0
 
 - Renamed from B.F. End Cities to Bigger End Cities (mod id `biggerendcities`).
